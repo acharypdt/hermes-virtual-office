@@ -27,3 +27,12 @@ npm-debug.log*
 
 # scratch scripts — type-checked by `next build` if left in the tree
 /tmp/
+
+# local operator scripts (machine-specific paths, never upstream)
+start.ps1
+start.cmd
+stop.ps1
+uninstall.ps1
+uninstall.cmd
+README-INSTALL.md
+.npm-cache/

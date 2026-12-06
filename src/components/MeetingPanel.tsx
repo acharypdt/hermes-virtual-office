@@ -302,13 +302,18 @@ export default function MeetingPanel({
                 </div>
 
                 {live && (
-                  <button
-                    className="vp-btn vp-btn-warn"
-                    disabled={cancelBusy}
-                    onClick={cancel}
-                  >
-                    {cancelBusy ? 'Membatalkan…' : 'Batalkan rapat'}
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <a className="vp-btn" href="/call" target="_blank" rel="noreferrer">
+                      Video call kholo →
+                    </a>
+                    <button
+                      className="vp-btn vp-btn-warn"
+                      disabled={cancelBusy}
+                      onClick={cancel}
+                    >
+                      {cancelBusy ? 'Membatalkan…' : 'Batalkan rapat'}
+                    </button>
+                  </div>
                 )}
 
                 <Collapsible

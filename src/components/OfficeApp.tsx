@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Kanban2D from './Kanban2D'
 import SpriteOffice from './SpriteOffice'
@@ -143,6 +144,7 @@ export default function OfficeApp() {
 
         <nav className="vp-topbar-nav flex items-center gap-2" aria-label="Panel">
           <button className="vp-btn vp-btn-ghost" onClick={() => setNewTaskOpen(true)}>+ Tugas</button>
+          <Link className="vp-btn vp-btn-ghost" href="/call">Video call</Link>
           <button className="vp-btn vp-btn-ghost" onClick={() => setMeetOpen(true)}>
             Ruang rapat{meeting && meeting.state === 'running' ? ' ●' : ''}
           </button>

@@ -1170,3 +1170,196 @@ button.vp-run:hover { border-left-color: #6f8fa3; background: #131c23; }
 }
 /* pre-wrap alone lets a long unbroken token widen the panel instead of wrapping */
 .vp-pre-block { overflow-wrap: anywhere; word-break: normal; max-height: 380px; }
+
+/* --------------------------------------------------------- video call ---- */
+.vc-root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(1200px 800px at 50% -10%, #10202a 0%, #070b0e 60%, #05080a 100%);
+  color: #e7eef2;
+  overflow: hidden;
+}
+.vc-lobby { display: grid; place-items: center; padding: 24px; }
+.vc-lobby-card {
+  width: min(760px, 94vw);
+  border: 1px solid #22323d;
+  border-radius: 22px;
+  padding: 28px;
+  background: linear-gradient(180deg, #0d151b, #0a1014);
+  box-shadow: 0 30px 80px #0009;
+}
+.vc-brand {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #7be3b0, #6fb8e8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vc-badge {
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb3c0;
+  border: 1px solid #2a3d49;
+  border-radius: 999px;
+  padding: 5px 9px;
+}
+.vc-badge.live { color: #0b1a12; background: #46c08a; border-color: #46c08a; }
+.vc-join-btn {
+  background: #46c08a;
+  color: #07130d;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.vc-join-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.vc-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #121b21;
+  color: #cfe0e9;
+  border: 1px solid #26333d;
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+.vc-input {
+  width: 100%;
+  background: #0a1116;
+  border: 1px solid #26333d;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #e7eef2;
+  outline: none;
+}
+.vc-input:focus { border-color: #46c08a88; }
+.vc-label {
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fd8b6;
+}
+.vc-chip {
+  background: #111a20;
+  border: 1px solid #26333d;
+  color: #c9d8e0;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.vc-chip.on { background: #46c08a; border-color: #46c08a; color: #07130d; font-weight: 700; }
+.vc-error {
+  border: 1px solid #7a2f34;
+  background: #2a1113;
+  color: #ffb4b1;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+}
+.vc-note {
+  border: 1px solid #4a3a16;
+  background: #221a08;
+  color: #f0c98a;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+}
+
+.vc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #1b2831;
+  background: #080d11cc;
+  backdrop-filter: blur(8px);
+}
+.vc-clock { font: 600 12px/1 ui-monospace, monospace; color: #9fb3c0; }
+.vc-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 14px; padding: 14px 18px; }
+.vc-main.with-side { grid-template-columns: minmax(0, 1fr) 360px; }
+.vc-grid { min-height: 0; display: grid; gap: 12px; grid-auto-rows: 1fr; }
+.vc-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #1e2c36;
+  border-radius: 16px;
+  background: #0a1116;
+  overflow: hidden;
+}
+.vc-side-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1b2831;
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fd8b6;
+}
+.vc-transcript { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.vc-turn { border: 1px solid #1b2831; border-radius: 10px; padding: 8px 10px; background: #0d151b; }
+.vc-turn.talk { border-color: #2c6b51; background: #0e1b16; }
+.vc-turn-who { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #cfe0e9; font-weight: 700; }
+.vc-turn-who i { margin-left: auto; font: 400 9px/1 ui-monospace, monospace; color: #6f8794; }
+.vc-turn-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #1b2a33;
+  color: #8fd8b6;
+  font: 700 8px/1 ui-monospace, monospace;
+}
+.vc-turn-text { margin-top: 5px; font-size: 12px; line-height: 1.45; color: #b9cbd6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.vc-empty { color: #6f8794; font-size: 12px; padding: 8px; }
+
+.vc-tile { position: relative; min-height: 0; height: 100%; border-radius: 16px; overflow: hidden; border: 1px solid #22323d; background: #0a1116; }
+.vc-tile.speaking { border-color: #46c08a; box-shadow: 0 0 0 2px #46c08a44, 0 0 40px #46c08a22; }
+.vc-initials {
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 64px);
+  letter-spacing: 0.04em;
+  color: #ffffffd9;
+  text-shadow: 0 2px 20px #0008;
+}
+.vc-mic { font-size: 13px; opacity: 0.9; }
+.vc-bar { width: 3px; height: 100%; border-radius: 2px; background: #7be3b0; transform-origin: bottom; animation: vcbar 0.9s ease-in-out infinite; }
+@keyframes vcbar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.vc-caption { margin: 0 18px 8px; border: 1px solid #22323d; border-radius: 14px; background: #070c10e6; padding: 10px 14px; min-height: 64px; }
+.vc-caption-who { font-size: 11px; font-weight: 800; color: #7be3b0; }
+.vc-caption-who span { margin-left: 8px; font: 400 9px/1 ui-monospace, monospace; color: #6f8794; }
+.vc-caption-text { margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: #dbe7ee; max-height: 3.9em; overflow: hidden; }
+.vc-controls { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px 14px; flex-wrap: wrap; }
+.vc-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #121b21;
+  color: #cfe0e9;
+  border: 1px solid #26333d;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.vc-ctrl.on { border-color: #2c6b51; background: #0e1b16; color: #9fe6c3; }
+.vc-ctrl.danger { border-color: #7a2f34; color: #ffb4b1; }
+@media (max-width: 900px) {
+  .vc-main.with-side { grid-template-columns: 1fr; }
+  .vc-side { display: none; }
+}
